@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>行程规划 Agent · 公开演示</title>
+  <meta name="description" content="行程规划 Agent 的静态演示：回放真实跑单，展示功能、规范与能力边界。不连接真实服务，无法被调用。" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div class="banner">
+    本页是静态演示，不连接 Hermes、飞书或任何大模型。对话为真实跑单回放，输入不会被发送，他人无法调用。
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-avatar" aria-hidden="true">规</div>
+      <div>
+        <div class="brand-row">
+          <h1>行程规划 Agent</h1>
+          <span class="badge">演示 · 不接真实服务</span>
+        </div>
+        <p class="tagline">把自然语言旅游咨询，变成可打开的逐日行程文档</p>
+      </div>
+    </div>
+    <div class="top-meta">
+      <span>真实跑单 · 2026-08-20</span>
+      <span>从咨询到交付约 3 分钟</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="chat-col" aria-label="模拟飞书对话">
+      <div class="chat-head">
+        <div>
+          <strong>行程规划Agent</strong>
+          <span class="muted">消息</span>
+        </div>
+        <div class="chat-actions">
+          <button type="button" id="btn-skip" class="ghost">跳过动画</button>
+        </div>
+      </div>
+
+      <div class="demo-pills" role="tablist" aria-label="选择回放样例">
+        <button type="button" class="pill active" data-demo="nanjing">广州 → 南京 · 7 天</button>
+        <button type="button" class="pill" data-demo="dali">广州 → 大理 · 5 天</button>
+        <button type="button" class="pill" data-demo="reject">订机票 · 看边界</button>
+      </div>
+
+      <div id="transcript" class="transcript" aria-live="polite"></div>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <input id="composer-input" type="text" maxlength="200" placeholder="可以打字，但不会发给真实 Agent…" />
+        <button type="submit">发送</button>
+      </form>
+    </section>
+
+    <aside class="spec-col" aria-label="功能规范与能力边界">
+      <nav class="spec-tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="about">它是什么</button>
+        <button type="button" class="tab" data-tab="use">怎么用</button>
+        <button type="button" class="tab" data-tab="flow">工作流</button>
+        <button type="button" class="tab" data-tab="bound">能力边界</button>
+        <button type="button" class="tab" data-tab="proof">真实截图</button>
+      </nav>
+      <div id="spec-panels" class="spec-panels"></div>
+    </aside>
+  </main>
+
+  <div id="doc-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="doc-title">
+    <div class="modal-card">
+      <div class="modal-bar">
+        <h2 id="doc-title">行程文档</h2>
+        <button type="button" id="doc-close" class="ghost">关闭</button>
+      </div>
+      <div id="doc-body" class="doc-body"></div>
+      <p class="modal-note">这是演示站内的静态正文，结构与审过稿一致。不读取你的飞书账号，也不调用 Open API。</p>
+    </div>
+  </div>
+
+  <footer class="foot">
+    公开对象 · 静态展品 · 无密钥 · 无 API · 输入停留在浏览器本地
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
